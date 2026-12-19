@@ -1,0 +1,263 @@
+# Vehicle CO₂ Emission Prediction System
+### An Intelligent Machine Learning Platform for Vehicle Carbon Emission Estimation
+
+<p align="center">
+  <strong>Predict • Analyze • Understand</strong>
+</p>
+
+<p align="center">
+  A machine learning-based web application that estimates vehicle CO₂ emissions using vehicle specifications and fuel consumption data.
+</p>
+
+---
+
+## 1. Project Overview
+
+The **Vehicle CO₂ Emission Prediction System** is a machine learning application designed to estimate carbon dioxide emissions produced by vehicles.
+
+The system uses vehicle characteristics, engine specifications, transmission details, fuel type, and fuel consumption measurements to predict CO₂ emissions in grams per kilometre (g/km).
+
+Two supervised machine learning algorithms are implemented and evaluated:
+
+- Linear Regression
+- Random Forest Regressor
+
+The application provides an interactive dashboard built with Streamlit, enabling users to generate predictions, explore datasets, and analyze emission patterns through visualizations.
+
+## 2. Key Features
+
+- **Dual Machine Learning Models:** Implements Linear Regression and Random Forest for prediction and performance comparison.
+- **Interactive Prediction Interface:** Accepts vehicle specifications and generates CO₂ emission estimates.
+- **Analytics Dashboard:** Visualizes emission patterns across fuel types and vehicle categories.
+- **Dataset Explorer:** Supports vehicle data exploration, filtering, statistical analysis, and CSV export.
+- **Dynamic Themes:** Provides Dark Mode and Light Mode interfaces.
+- **Model Evaluation:** Displays performance metrics for comparing trained models.
+- **Database Foundation:** MySQL database structure prepared for prediction history storage.
+
+## 3. Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Web Framework | Streamlit |
+| Data Visualization | Plotly |
+| Model Serialization | Joblib |
+| Database | MySQL |
+| Development Environment | Google Colab, VS Code |
+| Dataset Source | Kaggle |
+
+## 4. Machine Learning Methodology
+
+The project follows a structured machine learning workflow.
+
+1. Dataset acquisition from Kaggle.
+2. Exploratory data analysis.
+3. Data cleaning and duplicate removal.
+4. Feature selection and preprocessing.
+5. Categorical feature encoding.
+6. Numerical feature scaling where required.
+7. Training and testing dataset separation.
+8. Model training and evaluation.
+9. Model serialization using Joblib.
+10. Integration with the Streamlit application.
+
+**Dataset Split:** 80% Training / 20% Testing.
+
+### Algorithms Implemented
+
+**Linear Regression**
+
+A supervised learning algorithm that models the relationship between vehicle input features and CO₂ emissions using a linear function.
+
+**Random Forest Regressor**
+
+An ensemble learning algorithm that combines multiple decision trees to generate predictions and capture complex relationships within the dataset.
+
+## 5. Model Performance
+
+The models were evaluated using standard regression metrics.
+
+| Evaluation Metric | Linear Regression | Random Forest |
+|---|---:|---:|
+| MAE | 3.5757 | 2.1684 |
+| MSE | 31.7519 | 15.4806 |
+| RMSE | 5.6349 | 3.9345 |
+| R² Score | 0.9912 | 0.99571 |
+
+**Evaluation Summary:** Random Forest achieved a lower MAE, MSE, and RMSE, along with a higher R² score on the test dataset.
+
+These results represent performance on the selected test split and do not independently establish generalization to all vehicle populations.
+
+## 6. Dataset Description
+
+**Dataset:** CO2 Emission by Vehicles
+
+| Attribute | Details |
+|---|---|
+| Original Records | 7,385 |
+| Records After Duplicate Removal | 6,282 |
+| Total Columns | 12 |
+| Input Features | 11 |
+| Target Variable | CO2 Emissions (g/km) |
+
+### Input Features
+
+- Make
+- Model
+- Vehicle Class
+- Engine Size (L)
+- Cylinders
+- Transmission
+- Fuel Type
+- Fuel Consumption City (L/100 km)
+- Fuel Consumption Hwy (L/100 km)
+- Fuel Consumption Comb (L/100 km)
+- Fuel Consumption Comb (mpg)
+
+**Target:** `CO2 Emissions(g/km)`
+
+## 7. System Architecture
+
+```text
+          VEHICLE DATASET
+                 |
+                 v
+       DATA PREPROCESSING
+                 |
+                 v
+         FEATURE ENGINEERING
+                 |
+          +------+------+
+          |             |
+          v             v
+     LINEAR REG.    RANDOM FOREST
+          |             |
+          +------+------+
+                 |
+                 v
+          SAVED ML MODELS
+                 |
+                 v
+         STREAMLIT WEB APP
+                 |
+       +---------+---------+
+       |         |         |
+       v         v         v
+   PREDICTION ANALYTICS DATASET
+       |         |         |
+       +---------+---------+
+                 |
+                 v
+          PREDICTION OUTPUT
+```
+
+## 8. Project Structure
+
+```text
+vehicle-co2-prediction/
+│
+├── app.py
+├── db.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+└── model_files/
+    ├── random_forest.pkl
+    ├── linear_regression.pkl
+    └── vehicle_data.csv
+```
+
+## 9. Installation and Execution
+
+### Prerequisites
+
+- Python 3.12
+- Git
+- MySQL Server (for database functionality)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/vehicle-co2-prediction.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd vehicle-co2-prediction
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Step 4: Activate the Environment
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+### Step 5: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the application in your browser:
+
+`http://localhost:8501`
+
+## 10. Environment Configuration
+
+Database credentials should be stored in a local `.env` file and must not be committed to the repository.
+
+Example:
+
+```env
+MYSQL_PASSWORD=your_mysql_password
+```
+
+Ensure `.env` is included in `.gitignore`.
+
+## 11. Future Enhancements
+
+- Integration of persistent prediction history with MySQL.
+- User authentication and personalized dashboards.
+- Advanced vehicle emission comparison.
+- Model retraining and periodic performance evaluation.
+- Deployment using Streamlit Community Cloud or another hosting platform.
+- Integration of additional vehicle datasets.
+
+## 12. Project Objective
+
+This project demonstrates the practical application of supervised machine learning in environmental data analysis. It aims to make vehicle emission estimation more accessible through an interactive, data-driven application.
+
+---
+
+## Author
+
+**Santhosh S**
+
+Artificial Intelligence and Machine Learning
+
+**Project Domain:** Machine Learning | Predictive Analytics | Environmental Data Science
+
+---
+
+<p align="center">
+  <strong>Vehicle CO₂ Emission Prediction System</strong><br/>
+  Developed using Python, Scikit-learn and Streamlit.
+</p>
